@@ -2,6 +2,9 @@
 
 CyberForge is a real-time analytical aggregation engine designed for multi-tenant e-commerce architectures. It provides strict physical and logical tenant data isolation (100 independent PostgreSQL tenant databases), statement-level outbox trigger capture, event-driven delta ingestion via PostgreSQL `LISTEN`/`NOTIFY`, and pre-aggregated central rollups capable of serving analytical dashboard queries in sub-10ms without querying tenant OLTP databases.
 
+**Competition:** Mitigata CyberForge Hackathon Finals (24-hour hackathon), Problem #1 — Fast Multi-Tenant Data Aggregation.  
+**Team:** `nextgen` — Balu & Vignesh Thati.
+
 ---
 
 ## Table of Contents
@@ -199,9 +202,13 @@ curl -N -s "http://127.0.0.1:8000/tenants/1/stream" \
 
 ## Benchmark Results
 
-*Data Source: `docs/results/scaling.json` and `docs/BENCHMARK.md`*  
-*Hardware: Balu laptop i5-1235U, 15.7 GB | Data Size: 1M & 10M*  
-*(Note: rerun pending on Lenovo)*
+The saved [benchmark report](docs/BENCHMARK.md) records these 10M-profile results:
+
+- **Query p95 latency:** orders count 6.32 ms; hourly trend 10.74 ms; by status 6.09 ms; top products 64.44 ms.
+- **Freshness:** p50 40.3 ms and p95 99.7 ms in the recorded sequential probe.
+- **8 dashboard clients:** the 10M DB-safety comparison failed its target, with p50 slowdown of 65.2% and p95 slowdown of 112.4% versus the worker-only configuration.
+
+These are measurements from the report's single setup, not a multi-host or production benchmark. The clean-clone status above still marks a full 10M suite rerun as pending. See the [full benchmark report](docs/BENCHMARK.md) for methodology, 1M results, correctness results, and measurement caveats.
 
 ### 1. Ingestion Freshness by Tenant Count (Commit to Rollup Visibility)
 
