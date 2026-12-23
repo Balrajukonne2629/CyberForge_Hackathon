@@ -1,6 +1,6 @@
 # CyberForge: Multi-Tenant Real-Time Aggregation Engine
 
-CyberForge is a real-time analytical aggregation engine designed for multi-tenant e-commerce architectures. It provides strict physical and logical tenant data isolation (100 independent PostgreSQL tenant databases), statement-level outbox trigger capture, event-driven delta ingestion via PostgreSQL `LISTEN`/`NOTIFY`, and pre-aggregated central rollups capable of serving analytical dashboard queries in sub-10ms without querying tenant OLTP databases.
+CyberForge is a real-time analytical aggregation engine designed for multi-tenant e-commerce architectures. It provides strict physical and logical tenant data isolation (100 independent PostgreSQL tenant databases), statement-level outbox trigger capture, event-driven delta ingestion via PostgreSQL `LISTEN`/`NOTIFY`, and pre-aggregated central rollups that serve analytical dashboard queries without querying tenant OLTP databases.
 
 **Competition:** Mitigata CyberForge Hackathon Finals (24-hour hackathon), Problem #1 — Fast Multi-Tenant Data Aggregation.  
 **Team:** `nextgen` — Balu & Vignesh Thati.
